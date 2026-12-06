@@ -115,6 +115,7 @@ select  列1，列2+列3  as  '别名' from 表名称；
 【注】as 可以省略，别名可以不加单引号，但是别名中有空格时必须加单引号。
 
 * 结果去重查询
+
 ![[Pasted image 20261206195337.png]]
 
 select distinct 列 from 表名称；
