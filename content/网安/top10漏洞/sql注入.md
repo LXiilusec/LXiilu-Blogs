@@ -23,7 +23,7 @@ status: 待补充
 
 ## SQL
 
-## 通用语法：
+### 通用语法：
 
 1.SQL语句可以单行或者多行书写，以分号结尾
 2.SQL语句可以使用空格或缩进来增强可读性。
@@ -84,6 +84,91 @@ desc 表名称；
 show create table 表名称；
 ![[Pasted image 20261206161758.png]]
 （主包BB:忽略主包输入三次语法错误）
+
+* 全列查询
+select  * from  表名称；
+![[Pasted image 20261206175742.png]]
+
+* 指定列查询
+select 列名称，列名称...from 表名称；
+![[Pasted image 20261206180039.png]]
+
+* 查询字段为表达式
+先准备一张表格：
+![[Pasted image 20261206193548.png]]
+1.
+select 列1，列2，列3+列4 from 表名称；
+![[Pasted image 20261206193524.png]]
+2.
+select 列1，列2，列3+数字 from 表名称；
+![[Pasted image 20261206193647.png]]
+
+* 为查询结果指定命名（as）
+look at this one:
+![[Pasted image 20261206194257.png]]
+
+select  列1，列2+列3  as  '别名' from 表名称；
+![[Pasted image 20261206194548.png]]
+【注】as 可以省略，别名可以不加单引号，但是别名中有空格时必须加单引号。
+
+* 结果去重查询
+![[Pasted image 20261206195337.png]]
+
+select distinct 列 from 表名称；
+![[Pasted image 20261206195557.png]]
+
+###### where
+
+**基本语法结构**
+```
+SELECT 字段名
+FROM 表名
+WHERE 条件表达式;
+```
+
+**比较运算符**
+
+![[Pasted image 20261206202317.png]]
+
+例：![[Pasted image 20261206202637.png]]
+
+**逻辑运算符**
+![[Pasted image 20261206202743.png]]
+
+1.and  所有条件都要成立
+例：
+![[Pasted image 20261206203204.png]]
+
+2.or  至少有一个条件成立
+例：
+![[Pasted image 20261206203545.png]]
+
+3.not   对条件取反
+例：
+![[Pasted image 20261206204758.png]]
+
+**between:范围查询**
+例如：查找数学成绩在90到100之间的人：
+```
+SELECT *
+FROM user
+WHERE math BETWEEN 90 AND 100;
+```
+![[Pasted image 20261206205629.png]]
+
+**IN：多个指定值的查询**
+例如：查询数学成绩为76  87  89的人，可以写：
+```
+SELECT *
+FROM user
+WHERE math in (76,87,89);
+```
+![[Pasted image 20261206210222.png]]
+
+
+
+
+
 ##### 创建
 * 创建表
 create table 表名称；(
@@ -119,6 +204,17 @@ alter table 表名称 drop 字段名称；
 alter table 表名称 rename to 新表名；
 ![[Pasted image 20261206164042.png]]
 
+* 单行数据指定列插入
+insert into 表名称（列名，列名.....） values(值，值，....)；
+【注】若是全列插入就不需要指定列名了
+![[Pasted image 20261206172222.png]]
+
+* 多行数据指定列插入
+insert into 表名 （列，列..） values(值，值..)（值，值，...)；
+![[Pasted image 20261206175503.png]]
+
+
+
 
 ##### 删除
 
@@ -129,3 +225,9 @@ drop table 【if exists】表名称；
 * 删除指定表，并重新创建该表
 truncate table 表名；
 ![[Pasted image 20261206164924.png]]
+
+
+
+
+
+# 
