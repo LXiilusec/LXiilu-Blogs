@@ -39,12 +39,17 @@ status: 待补充
 * DQL--数据查询语言，用来查询数据库中表的记录
 * DCL--数据库控制语言，用来创建数据库用户，控制数据库访问权限
 
+
+## Navicat简介
+https://chatgpt.com/share/6b14f487-adb0-83ee-a037-391aaa358edb
+
+
 ## DDL语言
 ### 数据库操作
 * 查询：
 查询所有数据库：SHOW SATABASES;
 查询当前数据库：SELSCT DATABASE();
-* ![[Pasted image 20261205193110.png]]
+* 练习![[Pasted image 20261205193110.png]]
 * 创建：
 CREATEDATABASE【IF NOT EXISTS】数据库名称【DEFAULT CHARDET字符集】【COLLATE排序规则】；
 
