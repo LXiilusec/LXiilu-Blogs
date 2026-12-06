@@ -82,4 +82,15 @@ show create table 表名称；
 
 #### 创建
 * 创建表
-create table 表名称；
+create table 表名称；(
+   字段1 字段类型,
+   字段2 字段类型,
+   字段3 字段类型,
+   ....
+   字段n 字段类型
+)；
+![[Pasted image 20261206161349.png]]
+
+
+
+  
