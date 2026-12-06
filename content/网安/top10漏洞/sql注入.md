@@ -47,10 +47,39 @@ https://chatgpt.com/share/6b14f487-adb0-83ee-a037-391aaa358edb
 ## DDL语言
 ### 数据库操作
 * 查询：
-查询所有数据库：SHOW SATABASES;
-查询当前数据库：SELSCT DATABASE();
+查询所有数据库：SHOW DATABASES;
+查询当前数据库：SELECT DATABASE();
 * 练习![[Pasted image 20261205193110.png]]
 * 创建：
-CREATEDATABASE【IF NOT EXISTS】数据库名称【DEFAULT CHARDET字符集】【COLLATE排序规则】；
+CREATE DATABASE【IF NOT EXISTS】数据库名称【DEFAULT CHARDET字符集】【COLLATE排序规则】；
 
 注：【】不是要写进命令里的，只是表示括号内的内容可以替换。
+
+![[Pasted image 20261206135517.png]]
+（主包BB：忽略主包写错的那两次...）
+
+* 删除
+DROP DATABASE 数据库名称；
+![[Pasted image 20261206140256.png]]
+
+
+* 使用
+use 数据库名称；
+![[Pasted image 20261206140710.png]]
+
+
+### 表的操作
+
+#### 查询
+* 查询当前数据库所有表
+show tables;
+![[Pasted image 20261206141252.png]]
+* 查询表结构
+desc 表名称；
+* 查询指定表的建表语句
+show create table 表名称；
+
+
+#### 创建
+* 创建表
+create table 表名称；
