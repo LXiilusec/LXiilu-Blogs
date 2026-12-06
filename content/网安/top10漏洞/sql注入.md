@@ -74,12 +74,16 @@ use 数据库名称；
 * 查询当前数据库所有表
 show tables;
 ![[Pasted image 20261206141252.png]]
+
 * 查询表结构
 desc 表名称；
+![[Pasted image 20261206161540.png]]
+(这是主包下面创建完表后补的)
+
 * 查询指定表的建表语句
 show create table 表名称；
-
-
+![[Pasted image 20261206161758.png]]
+（主包BB:忽略主包输入三次语法错误）
 #### 创建
 * 创建表
 create table 表名称；(
@@ -90,7 +94,38 @@ create table 表名称；(
    字段n 字段类型
 )；
 ![[Pasted image 20261206161349.png]]
+![[Pasted image 20261206161457.png]]
 
 
+#### 修改
 
-  
+* 添加字段
+alter table 表名称 add 字段名称 类型（长度） comment；
+![[Pasted image 20261206162427.png]]
+
+* 修改数据类型
+alter table 表名称 modify 字段名称 新数据类型（长度）；
+![[Pasted image 20261206163053.png]]
+
+* 修改字段名称和字段类型
+alter table 表名称 change 旧字段名称 新字段名称  类型（长度） comment；
+![[Pasted image 20261206163445.png]]
+
+* 删除字段
+alter table 表名称 drop 字段名称；
+![[Pasted image 20261206163721.png]]
+
+* 修改表名称
+alter table 表名称 rename to 新表名；
+![[Pasted image 20261206164042.png]]
+
+
+#### 删除
+
+*  删除表
+drop table 【if exists】表名称；
+![[Pasted image 20261206164951.png]]
+
+* 删除指定表，并重新创建该表
+truncate table 表名；
+![[Pasted image 20261206164924.png]]
