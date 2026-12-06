@@ -21,7 +21,7 @@ status: 待补充
 
 * 常见的关系型数据库管理系统：Oracle  mysql....
 
-# SQL
+## SQL
 
 ## 通用语法：
 
@@ -32,7 +32,7 @@ status: 待补充
 * 单行注释：“--注释内容”或者写成“#注释内容”
 * 多行注释：”/*注释内容*/“
 
-## 分类
+### 分类
 
 * DDL--数据定义语言，用来定义数据库对象（数据库，表，字段）
 * DNK--数据操作语言，用来对数据库表中的数据进行删改
@@ -40,12 +40,12 @@ status: 待补充
 * DCL--数据库控制语言，用来创建数据库用户，控制数据库访问权限
 
 
-## Navicat简介
+### Navicat简介
 https://chatgpt.com/share/6b14f487-adb0-83ee-a037-391aaa358edb
 
 
-## DDL语言
-### 数据库操作
+### DDL语言
+#### 数据库操作
 * 查询：
 查询所有数据库：SHOW DATABASES;
 查询当前数据库：SELECT DATABASE();
@@ -68,9 +68,9 @@ use 数据库名称；
 ![[Pasted image 20261206140710.png]]
 
 
-### 表的操作
+#### 表的操作
 
-#### 查询
+##### 查询
 * 查询当前数据库所有表
 show tables;
 ![[Pasted image 20261206141252.png]]
@@ -84,7 +84,7 @@ desc 表名称；
 show create table 表名称；
 ![[Pasted image 20261206161758.png]]
 （主包BB:忽略主包输入三次语法错误）
-#### 创建
+##### 创建
 * 创建表
 create table 表名称；(
    字段1 字段类型,
@@ -97,7 +97,7 @@ create table 表名称；(
 ![[Pasted image 20261206161457.png]]
 
 
-#### 修改
+##### 修改
 
 * 添加字段
 alter table 表名称 add 字段名称 类型（长度） comment；
@@ -120,7 +120,7 @@ alter table 表名称 rename to 新表名；
 ![[Pasted image 20261206164042.png]]
 
 
-#### 删除
+##### 删除
 
 *  删除表
 drop table 【if exists】表名称；
