@@ -23,11 +23,112 @@ status: 待补充
 
 
 ## 冒泡排序
+
+### 升序
 * 例题
 * ![[Pasted image 20261126214223.png]]
+
+* 解题：
+```
+#include "stdio.h"
+int main()
+{
+    int i,j,t;
+    int arr[10];
+    for(i=0;i<10;i++){
+        scanf("%d",&arr[i]);
+        }
+    
+    int a=0;
+    for(i=0;i<9;i++){
+        for(j=0;j<9-i;j++){
+            if(arr[j]>arr[j+1]){
+               t=arr[j];
+               arr[j]=arr[j+1];
+               arr[j+1]=t;
+                
+               a=1;
+            }
+        }
+        if(a==0){
+       break;}
+    }
+    
+    
+    for(i=0;i<10;i++){
+        if(i>0){
+        printf(" ");
+        }
+        printf("%d",arr[i]);
+    }
+    printf("\n");
+    
+        
+}
+
+
+```
+
+* 如何理解内层循环每轮比较次数？
+结合图：
+
+![[Pasted image 20261207234419.png]]
+
+![[Pasted image 20261207234321.png]]
+
+### 降序
+
+
+
 
 
 
 ## 杨辉三角
-* 计算公式
-* ![[Pasted image 20261126214740.png]]
+
+**计算公式**
+
+![[Pasted image 20261126214740.png]]
+
+* **例题**
+![[Pasted image 20261207231300.png]]
+
+* 解题：
+```
+#include <stdio.h>
+
+int main()
+{
+    int number;
+    int a[100][100];
+    int i, j;
+
+    scanf("%d", &number);
+
+    // 计算杨辉三角
+    for(i = 0; i < number; i++)
+    {
+        for(j = 0; j <= i; j++)
+        {
+            // 判断是否为边界元素
+            if(j == 0 || j == i)
+            {
+                a[i][j] = 1;
+            }
+            else
+            {
+                a[i][j] = a[i-1][j-1] + a[i-1][j];
+            }
+        }
+    }
+
+    // 输出指定行
+    for(j = 0; j < number; j++)
+    {
+        printf("%5d", a[number-1][j]);
+    }
+
+    return 0;
+}
+```
+
+![[Pasted image 20261207232306.png]]
