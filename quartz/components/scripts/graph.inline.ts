@@ -361,6 +361,11 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
     resolution: window.devicePixelRatio,
     eventMode: "static",
   })
+  if (!graph.isConnected) {
+    simulation.stop()
+    app.destroy()
+    return () => {}
+  }
   graph.appendChild(app.canvas)
 
   const stage = app.stage
@@ -552,6 +557,9 @@ async function renderGraph(graph: HTMLElement, fullSlug: FullSlug) {
   requestAnimationFrame(animate)
   return () => {
     stopAnimation = true
+    simulation.stop()
+    tweens.forEach((tween) => tween.stop())
+    tweens.clear()
     app.destroy()
   }
 }
@@ -575,17 +583,27 @@ function cleanupGlobalGraphs() {
 
 document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   const slug = e.detail.url
+  let cancelled = false
+  let globalGeneration = 0
+  window.addCleanup(() => {
+    cancelled = true
+    cleanupLocalGraphs()
+    cleanupGlobalGraphs()
+  })
   addToVisited(simplifySlug(slug))
 
   async function renderLocalGraph() {
     cleanupLocalGraphs()
     const localGraphContainers = document.getElementsByClassName("graph-container")
     for (const container of localGraphContainers) {
-      localGraphCleanups.push(await renderGraph(container as HTMLElement, slug))
+      const cleanup = await renderGraph(container as HTMLElement, slug)
+      if (cancelled) cleanup()
+      else localGraphCleanups.push(cleanup)
     }
   }
 
   await renderLocalGraph()
+  if (cancelled) return
   const handleThemeChange = () => {
     void renderLocalGraph()
   }
@@ -598,6 +616,8 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
   const containers = [...document.getElementsByClassName("global-graph-outer")] as HTMLElement[]
   async function renderGlobalGraph() {
     const slug = getFullSlug(window)
+    const generation = ++globalGeneration
+    cleanupGlobalGraphs()
     for (const container of containers) {
       container.classList.add("active")
       const sidebar = container.closest(".sidebar") as HTMLElement
@@ -608,12 +628,15 @@ document.addEventListener("nav", async (e: CustomEventMap["nav"]) => {
       const graphContainer = container.querySelector(".global-graph-container") as HTMLElement
       registerEscapeHandler(container, hideGlobalGraph)
       if (graphContainer) {
-        globalGraphCleanups.push(await renderGraph(graphContainer, slug))
+        const cleanup = await renderGraph(graphContainer, slug)
+        if (cancelled || generation !== globalGeneration) cleanup()
+        else globalGraphCleanups.push(cleanup)
       }
     }
   }
 
   function hideGlobalGraph() {
+    globalGeneration++
     cleanupGlobalGraphs()
     for (const container of containers) {
       container.classList.remove("active")
