@@ -171,6 +171,35 @@ int main()
 
 计算八进制时同理。
 
+* **用c语言体现**
+例如：将十进制的13转化为二进制。
+```
+#include <stdio.h>
+
+int main()
+{
+    int n = 13;
+    int a[32];
+    int i = 0, j;
+
+    do
+    {
+        a[i] = n % 2;
+        n = n / 2;
+        i++;
+    } while (n > 0);
+
+    for (j = i - 1; j >= 0; j--)
+    {
+        printf("%d", a[j]);
+    }
+
+    return 0;
+}
+```
+
+
+
 
 
 
