@@ -173,6 +173,7 @@ int main()
 
 * **用c语言体现**
 例如：将十进制的13转化为二进制。
+方法一：数组+循环
 ```
 #include <stdio.h>
 
@@ -198,10 +199,61 @@ int main()
 }
 ```
 
+这里需要理解：
+```
+a[i] = n % 2;  // 将余数存入数组
+n = n / 2;     // 将商赋值给n
+i++;           // 移动数组下标
+```
 
+方法二：递归法
 
+```
+void dectibin(int n)
+{
+    if (n >= 2)
+    {
+        dectibin(n / 2);
+    }
 
+    printf("%d", n % 2);
+}
+```
 
+八进制同理。
+
+十六进制略有不同：
+```
+#include <stdio.h>
+
+int main()
+{
+    int n = 175;
+    int a[32];
+    int i = 0, j;
+
+    do
+    {
+        a[i] = n % 16;
+        n = n / 16;
+        i++;
+    } while (n > 0);
+
+    for (j = i - 1; j >= 0; j--)
+    {
+        if (a[j] < 10)
+        {
+            printf("%d", a[j]);
+        }
+        else
+        {
+            printf("%c", 'A' + a[j] - 10);
+        }
+    }
+
+    return 0;
+}
+```
 
 
 
