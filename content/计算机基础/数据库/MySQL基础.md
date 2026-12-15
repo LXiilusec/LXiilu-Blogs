@@ -180,6 +180,44 @@ WHERE math in (76,87,89);
 
 ![[Pasted image 20261215183514.png]]
 
+例如：我想查询一个姓张的同学。
+```
+SELECT *
+FROM user
+WHERE name LIKE '张%';
+```
+
+![[Pasted image 20261215184323.png]]
+
+**IS NULL：空值查询**
+* 注：之前表格里出现的NULL代表数据缺失，位置或者尚未填写。
+
+例如：查询MATH栏为空值的数据
+```
+SELECT * FROM user WHERE math IS NULL;
+```
+![[Pasted image 20261215184936.png]]
+
+查询已经录入数学成绩的学生：
+
+![[Pasted image 20261215185057.png]]
+
+**ORDER  BY排序**
+
+* 基本语法：
+```
+SELECT 字段名
+FROM 表名
+ORDER BY 排序字段 排序方式;
+```
+
+* 两种排序方式：
+
+![[Pasted image 20261215185704.png]]
+
+==🟡注：如果并不指定排序方式，Mysql默认使用ASC升序排序==
+
+
 
 
 
