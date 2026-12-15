@@ -71,6 +71,10 @@ use 数据库名称；
 ![[Pasted image 20261206140710.png]]
 
 
+
+---
+
+
 #### 表的操作
 
 ##### 查询
@@ -202,6 +206,10 @@ SELECT * FROM user WHERE math IS NULL;
 
 ![[Pasted image 20261215185057.png]]
 
+
+---
+
+
 **ORDER  BY排序**
 
 * 基本语法：
@@ -217,12 +225,56 @@ ORDER BY 排序字段 排序方式;
 
 ==🟡注：如果并不指定排序方式，Mysql默认使用ASC升序排序==
 
+1.单字段排序
+
+例如：按照数学成绩排序
+```
+SELECT * FROM user
+ORDER BY math ASC;
+```
+![[Pasted image 20261215190404.png]]
+
+2.多字段排序
+
+```
+SELECT * FROM user
+ORDER BY math DESC, chinese DESC;
+```
+
+它的排序逻辑是：
+
+![[Pasted image 20261215190614.png]]
+
+或者也可以有不同的排序方式：
+```
+SELECT * FROM user
+ORDER BY math DESC, chinese ASC;
+```
+表示数学成绩降序排列，数学成绩相同时，语文成绩升序排列。
+
+**WHERE 和ORDER BY 的结合使用**
+例如：查询数学成绩在 90～100 分之间的学生，并按照数学成绩从高到低排序。
+```
+SELECT * FROM user
+WHERE math BETWEEN 90 AND 100
+ORDER BY math DESC;
+```
+
+执行逻辑:
+
+![[Pasted image 20261215190917.png]]
+
+补充：
+
+![[Pasted image 20261215191048.png]]
 
 
 
 
 
 
+
+---
 
 
 ##### 创建
@@ -236,6 +288,10 @@ create table 表名称；(
 )；
 ![[Pasted image 20261206161349.png]]
 ![[Pasted image 20261206161457.png]]
+
+
+
+---
 
 
 ##### 修改
@@ -270,6 +326,8 @@ insert into 表名 （列，列..） values(值，值..)（值，值，...)；
 ![[Pasted image 20261206175503.png]]
 
 
+
+---
 
 
 ##### 删除
