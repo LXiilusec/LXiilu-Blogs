@@ -296,6 +296,8 @@ create table 表名称；(
 
 ##### 修改
 
+###### alter
+
 * 添加字段
 alter table 表名称 add 字段名称 类型（长度） comment；
 ![[Pasted image 20261206162427.png]]
@@ -316,6 +318,8 @@ alter table 表名称 drop 字段名称；
 alter table 表名称 rename to 新表名；
 ![[Pasted image 20261206164042.png]]
 
+###### insert
+
 * 单行数据指定列插入
 insert into 表名称（列名，列名.....） values(值，值，....)；
 【注】若是全列插入就不需要指定列名了
@@ -324,6 +328,11 @@ insert into 表名称（列名，列名.....） values(值，值，....)；
 * 多行数据指定列插入
 insert into 表名 （列，列..） values(值，值..)（值，值，...)；
 ![[Pasted image 20261206175503.png]]
+
+
+###### update
+
+
 
 
 
