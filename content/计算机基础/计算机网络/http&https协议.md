@@ -9,7 +9,7 @@ tags:
 > [!info] 知识关联
 > - 导航入口：[[index|首页]]——在分类和学习路线中查找本篇及对应实验。
 > - 前置知识：[[web浅知|Web 架构浅知]]——先区分浏览器、后端与 API，再理解本篇请求由谁发出、响应由谁返回。
-> - 实际应用：[[upload|文件上传漏洞]]——pass2 对照报文中的两处 Content-Type，pass13 比较表单编码与 multipart/form-data，可配合本篇请求报文、URL 和头部字段阅读。
+> - 实际应用：[[upload通关记录|文件上传漏洞]]——pass2 对照报文中的两处 Content-Type，pass13 比较表单编码与 multipart/form-data，可配合本篇请求报文、URL 和头部字段阅读。
 
 [HTTP](#HTTP)
 [TCP](#TCP)
